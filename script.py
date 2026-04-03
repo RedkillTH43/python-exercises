@@ -4,6 +4,8 @@ attendance_record = {"Prelim" : [], "Midterm" : [], "Semi-finals" : [], "Finals"
 class_standing_record = {"Prelim" : [], "Midterm" : [], "Semi-finals" : [], "Finals" : []}
 major_exam_record = {"Prelim" : "", "Midterm" : "", "Semi-finals" : "", "Finals" : ""}
 master_record = (attendance_record, class_standing_record, major_exam_record)
+MAX_ATTENDANCE_PER_TERM = 4
+MAX_UNIT_PER_TERM = 5
 
 name = input("Name: ")
 section = input("Section: ")
@@ -32,6 +34,8 @@ while picking_term:
         print()
         match option:
             case 1:
+                if len(master_record[0][chosen_term]) == 3:
+                    print()
                 num_attendance_record = int(input("Enter number of Attendance Record: "))
                 while len(master_record[0][chosen_term]) < 3:
                     if num_attendance_record >= 3:

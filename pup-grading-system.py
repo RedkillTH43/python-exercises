@@ -16,7 +16,7 @@ CLASS_STANDING_PERCENTAGE = 0.40
 
 # Declares variables used in calculation
 major_exam_percentage = 0.40
-final_grade_percentage = 0.002
+final_grade_percentage = 0.20
 total_present = 0
 total_score = 0
 max_row = 1
@@ -95,7 +95,7 @@ while True:
                             print("Must not exceed maximum of 5 records.")
 
                         # Asks user for number of attendance records to input
-                        num_attendance_record = int(input("Enter number of A num_attendance Record: "))
+                        num_attendance_record = int(input("Enter number of Attendance Record: "))
 
                     # Creates attendance records based on inputted number of records
                     for record in range(num_attendance_record):
@@ -155,7 +155,7 @@ while True:
                                 break
 
                             # Prints message if inputted grade is greater than 60
-                            print("Scores must not exceed 20 points.")
+                            print("Scores must not exceed 60 points.")
 
                             # Asks user for grade on quiz/activity/case study
                             grade = input("Quiz/Activity/Case Study Grade: ")
@@ -283,6 +283,13 @@ while True:
                             # Prints row contents
                             print(f"|             | {record_attendance} | {record_class_standing} | {record_major_exam} |")
 
+                        # Resets variables to default value
+                        total_present = 0
+                        total_score = 0
+                        overall_grade = 0.00
+                        major_exam_percentage = 0.40
+                        final_grade_percentage = 0.20
+
                         # Loops through attendance records of current term
                         for attendance in master_record[0][term]:
                             # Checks if record is present
@@ -309,7 +316,7 @@ while True:
                             # Calculates major exam grade by dividing major exam score by 100 and multiplying by 40%
                             major_exam_grade = (major_exam_score / MAXIMUM_EXAM_SCORE) * major_exam_percentage
 
-                            # Calculates term final grade by adding grades in attendance, class standing, and major exam then multiplying by 0.20%
+                            # Calculates term final grade by adding grades in attendance, class standing, and major exam then multiplying by 20%
                             master_record[3][term] = (attendance_grade + class_standing_grade + major_exam_grade) * final_grade_percentage
 
                         # Checks if term is finals
@@ -317,7 +324,7 @@ while True:
                             # Changes variables for finals term final grade calculation
                             major_exam_percentage = 0.20
                             project_percentage = 0.20
-                            final_grade_percentage = 0.004
+                            final_grade_percentage = 0.40
 
                             # Checks if major exam grade is not empty
                             if len(master_record[2][term]):
@@ -330,14 +337,14 @@ while True:
                                 # Calculates project grade by dividing project score by 100 and multiplying by 20%
                                 project_grade = (int(project_score) / MAXIMUM_EXAM_SCORE) * project_percentage
 
-                                # Calculates term final grade by adding grades in attendance, class standing, and major exam then multiplying by 0.40%
+                                # Calculates term final grade by adding grades in attendance, class standing, and major exam then multiplying by 40%
                                 master_record[3][term] = (attendance_grade + class_standing_grade + major_exam_grade + project_grade) * final_grade_percentage
 
                 # Loops through final grade records
                 for final_grade in list(master_record[3].values()):
-                    # Breaks loop if final grade is empty
+                    # Skips current final grade record if empty
                     if not final_grade:
-                        break
+                        continue
 
                     # Adds final grade to overall grade
                     overall_grade += final_grade

@@ -1,5 +1,6 @@
 score = int(input("Input score: "))
 letter_grade = ""
+
 if score <= 100 and score >= 91:
     letter_grade = "A"
 elif score <= 90 and score >= 81:

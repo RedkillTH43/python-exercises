@@ -1,6 +1,6 @@
 # Title: The Title Formatter
 # Description: Fix a list of messy book/movie titles so every word starts with a capital letter.
-# Author: John Lawrence N. Tamio
+# Author: John Lawrence Tamio
 
 """
 books = []
@@ -11,9 +11,22 @@ for number in range(number_of_books):
 
 print(books)
 """
+
+"""
 def format_title(books):
     books = books.strip("[]").replace("\"", "").title().split(", ")
     print("Output: ", books)
 
 inputted_books = input("Input: ")
 format_title(inputted_books)
+"""
+
+# print("Output: ", input("Input: ").strip("[]").replace("\"", "").title().split(", "))
+
+def format_title(books):
+    for book_index in range(len(books)):
+        books[book_index] = books[book_index].title()
+    return books
+
+input_books = ["the great gatsby", "harry potter and the chamber of secrets"]
+print(f"Output: {format_title(input_books)}")

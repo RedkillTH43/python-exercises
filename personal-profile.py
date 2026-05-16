@@ -1,5 +1,5 @@
 # Title: Personal Profile
-# Description: A windows form for making a personal profile with information
+# Description: A windows form for making a profile with personal information
 # Author: John Lawrence Tamio
 
 import tkinter as tk
@@ -146,7 +146,6 @@ def disable_subjects():
             subject_checkboxes[i].config(state="normal")
             disable_special_subjects()
 
-
 # Evaluate each hobby checkbox and return result
 def filter_hobbies():
     selected_hobbies = []
@@ -165,7 +164,6 @@ def filter_subjects():
 
 # Evaluate birth month and return respective zodiac sign
 def month_to_zodiac(month):
-    zodiac = ""
     match month:
         case "January":
             zodiac = "Aquarius"

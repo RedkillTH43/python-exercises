@@ -10,39 +10,99 @@ root = tk.Tk()
 root.title("Personal Profile")
 root.geometry("500x1000")
 
-# Supporting global variable
+# Supporting global variables
 MAX_SUBJECTS = 6
+hobbies = ["Drawing", "Coding", "Running", "Guitar", "Singing", "Dancing"]
+subjects = [
+    "Chemistry", "Physics", "Calculus 1", "Calculus 2", "Filipinolohiya",
+    "The Contemporary World", "Reading Visual Arts", "Purposive Communication", "NSTP",
+    "Pathfit", "Comprog", "EE Shop", "ME Orientation", "Basic Electronics 1"
+]
+zodiacs = [
+    "Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer",
+    "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn"
+]
 
-# TODO: Handles reset button click
+# Handles reset button click
 def reset_input():
-    pass
+    ent_firstname.delete(0, "end")
+    ent_lastname.delete(0, "end")
+    ent_age.delete(0, "end")
+    var_gender.set("")
+    for i in range(len(hobbies_variables)):
+        if hobbies_variables[i].get():
+            hobbies_variables[i].set(False)
+    var_birthmonth.set("")
+    var_course.set("")
+    for i in range(len(subject_variables)):
+        subject_checkboxes[i].config(state="normal")
+        if subject_variables[i].get():
+            subject_variables[i].set(False)
 
-# TODO: Handles submit button click
+# Handles submit button click
 def submit_input():
+    # Process inputted hobbies
     selected_hobbies = filter_hobbies()
     hobby_info = ""
     for hobby in selected_hobbies:
         hobby_info = hobby_info + ", " + hobby
     hobby_info = hobby_info.strip(" ,")
 
+    # Process inputted subjects
     selected_subjects = filter_subjects()
     subject_info = ""
     for subject in selected_subjects:
         subject_info = subject_info + ", " + subject
     subject_info = subject_info.strip(" ,")
 
+    # Process inputted birth month to include zodiac sign
     zodiac_info = month_to_zodiac(var_birthmonth.get())
 
-    messagebox.showinfo(
-        title="My Personal Information",
-        message=f"Name: {ent_firstname.get()} {ent_lastname.get()}\n\
-                Age: {ent_age.get()}\n\
-                Gender: {var_gender.get()}\n\
-                Hobbies: {hobby_info}\n\
-                Birthmonth: {var_birthmonth.get()} - {zodiac_info}\n\
-                Course: {var_course.get()}\n\
-                Subject: {subject_info}"
-    )
+    # Checks if inputs are empty
+    if not ent_firstname.get():
+        messagebox.showerror(title="Error", message="First name cannot be empty.")
+        return
+
+    if not ent_lastname.get():
+        messagebox.showerror(title="Error", message="Last name cannot be empty.")
+        return
+
+    if not ent_age.get():
+        messagebox.showerror(title="Error", message="Age cannot be empty.")
+        return
+
+    if not var_gender.get():
+        messagebox.showerror(title="Error", message="Please choose your gender.")
+        return
+
+    if not var_birthmonth.get():
+        messagebox.showerror(title="Error", message="Please choose your birth month.")
+        return
+    
+    if not var_course.get():
+        messagebox.showerror(title="Error", message="Please choose your course.")
+        return
+
+    # Ensures age is an integer
+    try:
+        age_info = int(ent_age.get())
+        is_error = False
+    except ValueError:
+        messagebox.showerror(title="Error", message="Invalid value for Age, please try again.")
+        is_error = True
+        age_info = 0
+        
+    if not is_error:
+        messagebox.showinfo(
+            title="My Personal Information",
+            message=f"Name: {ent_firstname.get()} {ent_lastname.get()}\n\
+                                Age: {age_info}\n\
+                                Gender: {var_gender.get()}\n\
+                                Hobbies: {hobby_info if hobby_info else "None"}\n\
+                                Birthmonth: {var_birthmonth.get()} - {zodiac_info}\n\
+                                Course: {var_course.get()}\n\
+                                Subject: {subject_info if subject_info else "None"}"
+        )
 
 # Restricts subject checkboxes once max reached
 def disable_subjects():
@@ -74,7 +134,7 @@ def filter_subjects():
             selected_subjects.append(subjects[i])
     return selected_subjects
 
-# TODO: Evaluate birth month and return respective zodiac sign (simplify)
+# Evaluate birth month and return respective zodiac sign (simplify)
 def month_to_zodiac(month):
     zodiac = ""
     match month.lower():
@@ -116,13 +176,13 @@ var_dancing = tk.BooleanVar()
 hobbies_variables = [var_drawing, var_coding, var_running, var_guitar, var_singing, var_dancing]
 
 # Declare variable for gender
-var_gender = tk.StringVar(value="Male")
+var_gender = tk.StringVar()
 
 # Declare variable for birth month
-var_birthmonth = tk.StringVar(value="January")
+var_birthmonth = tk.StringVar()
 
 # Declare variable for course
-var_course = tk.StringVar(value="BSEE")
+var_course = tk.StringVar()
 
 # Declare variables for subjects
 var_chem = tk.BooleanVar()
@@ -160,13 +220,13 @@ frm_buttons = tk.Frame(frm_form)
 lbl_header = tk.Label(frm_heading, text="My Personal Profile", font="Times 40")
 
 # Create label widgets for input labels
-lbl_firstname = tk.Label(frm_name, text="First Name:")
-lbl_lastname = tk.Label(frm_name, text="Last Name:")
-lbl_age = tk.Label(frm_name, text="Age:")
-lbl_gender = tk.Label(frm_gender, text="Gender:")
+lbl_firstname = tk.Label(frm_name, text="First Name: *")
+lbl_lastname = tk.Label(frm_name, text="Last Name: *")
+lbl_age = tk.Label(frm_name, text="Age: *")
+lbl_gender = tk.Label(frm_gender, text="Gender: *")
 lbl_hobbies = tk.Label(frm_hobbies, text="Hobbies:")
-lbl_birthmonth = tk.Label(frm_birthmonth, text="Birth Month:")
-lbl_course = tk.Label(frm_course, text="Course:")
+lbl_birthmonth = tk.Label(frm_birthmonth, text="Birth Month: *")
+lbl_course = tk.Label(frm_course, text="Course: *")
 lbl_subject = tk.Label(frm_subject, text="Subject:")
 
 # Create entry widgets for inputs
@@ -187,7 +247,6 @@ chk_guitar = tk.Checkbutton(frm_hobbies, text="Guitar", variable=var_guitar)
 chk_singing = tk.Checkbutton(frm_hobbies, text="Singing", variable=var_singing)
 chk_dancing = tk.Checkbutton(frm_hobbies, text="Dancing", variable=var_dancing)
 hobbies_checkboxes = [chk_drawing, chk_coding, chk_running, chk_guitar, chk_singing, chk_dancing]
-hobbies = ["Drawing", "Coding", "Running", "Guitar", "Singing", "Dancing"]
 
 # Create radiobutton widgets for birth month input
 rad_january = tk.Radiobutton(frm_birthmonth, text="January", variable=var_birthmonth, value="January")
@@ -227,10 +286,6 @@ chk_basicelec = tk.Checkbutton(frm_subject, text="Basic Electronics 1", variable
 subject_checkboxes = [
     chk_chem, chk_phys, chk_calc1, chk_calc2, chk_filipino, chk_contemp, chk_rva, chk_purcom,
     chk_nstp, chk_pathfit, chk_comprog, chk_eeshop, chk_meorientation, chk_basicelec
-]
-subjects = [
-    "Chemistry", "Physics", "Calculus 1", "Calculus 2", "Filipinolohiya", "The Contemporary World", "Reading Visual Arts", "Purposive Communication",
-    "NSTP", "Pathfit", "Comprog", "EE Shop", "ME Orientation", "Basic Electronics 1"
 ]
 
 # Create button widgets for submitting and resetting

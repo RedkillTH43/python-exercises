@@ -25,6 +25,12 @@ def submit_input():
         hobby_info = hobby_info + ", " + hobby
     hobby_info = hobby_info.strip(" ,")
 
+    selected_subjects = filter_subjects()
+    subject_info = ""
+    for subject in selected_subjects:
+        subject_info = subject_info + ", " + subject
+    subject_info = subject_info.strip(" ,")
+
     zodiac_info = month_to_zodiac(var_birthmonth.get())
 
     messagebox.showinfo(
@@ -35,7 +41,7 @@ def submit_input():
                 Hobbies: {hobby_info}\n\
                 Birthmonth: {var_birthmonth.get()} - {zodiac_info}\n\
                 Course: {var_course.get()}\n\
-                Subject:"
+                Subject: {subject_info}"
     )
 
 # Restricts subject checkboxes once max reached
@@ -60,9 +66,13 @@ def filter_hobbies():
             selected_hobbies.append(hobbies[i])
     return selected_hobbies
 
-# TODO: Evaluate each subject checkbox and return result
+# Evaluate each subject checkbox and return result
 def filter_subjects():
-    pass
+    selected_subjects = []
+    for i in range(len(subject_variables)):
+        if subject_variables[i].get():
+            selected_subjects.append(subjects[i])
+    return selected_subjects
 
 # TODO: Evaluate birth month and return respective zodiac sign (simplify)
 def month_to_zodiac(month):
@@ -217,6 +227,10 @@ chk_basicelec = tk.Checkbutton(frm_subject, text="Basic Electronics 1", variable
 subject_checkboxes = [
     chk_chem, chk_phys, chk_calc1, chk_calc2, chk_filipino, chk_contemp, chk_rva, chk_purcom,
     chk_nstp, chk_pathfit, chk_comprog, chk_eeshop, chk_meorientation, chk_basicelec
+]
+subjects = [
+    "Chemistry", "Physics", "Calculus 1", "Calculus 2", "Filipinolohiya", "The Contemporary World", "Reading Visual Arts", "Purposive Communication",
+    "NSTP", "Pathfit", "Comprog", "EE Shop", "ME Orientation", "Basic Electronics 1"
 ]
 
 # Create button widgets for submitting and resetting

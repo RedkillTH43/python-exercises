@@ -98,13 +98,7 @@ def submit_input():
     if not is_error:
         messagebox.showinfo(
             title="My Personal Information",
-            message=f"Name: {ent_firstname.get()} {ent_lastname.get()}\n\
-                    Age: {age_info}\n\
-                    Gender: {var_gender.get()}\n\
-                    Hobbies: {hobby_info if hobby_info else "None"}\n\
-                    Birthmonth: {var_birthmonth.get()} - {zodiac_info}\n\
-                    Course: {var_course.get()}\n\
-                    Subject: {subject_info if subject_info else "None"}"
+            message=f"Name: {ent_firstname.get()} {ent_lastname.get()}\nAge: {age_info}\nGender: {var_gender.get()}\nHobbies: {hobby_info if hobby_info else "None"}\nBirthmonth: {var_birthmonth.get()} - {zodiac_info}\nCourse: {var_course.get()}\nSubject: {subject_info if subject_info else "None"}"
         )
 
 # Disable subjects according to chosen course

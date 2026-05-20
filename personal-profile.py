@@ -15,15 +15,24 @@ MAX_SUBJECTS = 6
 genders = ["Male", "Female", "Others"]
 courses = ["BSEE", "BSME", "BSECE", "DEET"]
 hobbies = ["Drawing", "Coding", "Running", "Guitar", "Singing", "Dancing"]
-months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+months = {
+    "January": "Aquarius",
+    "February": "Pisces",
+    "March": "Aries",
+    "April": "Taurus",
+    "May": "Gemini",
+    "June": "Cancer",
+    "July": "Leo",
+    "August": "Virgo",
+    "September": "Libra",
+    "October": "Scorpio",
+    "November": "Sagittarius",
+    "December": "Capricorn"
+}
 subjects = [
     "Chemistry", "Physics", "Calculus 1", "Calculus 2", "Filipinolohiya",
     "The Contemporary World", "Reading Visual Arts", "Purposive Communication", "NSTP",
     "Pathfit", "Comprog", "EE Shop", "ME Orientation", "Basic Electronics 1"
-]
-zodiacs = [
-    "Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer",
-    "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn"
 ]
 
 # Handles reset button click
@@ -44,62 +53,75 @@ def reset_input():
 
 # Handles submit button click
 def submit_input():
+    # Stops function if inputs are empty
+    if check_empty_inputs():
+        return
+
     # Process inputted hobbies
     selected_hobbies = filter_hobbies()
-    hobby_info = ""
-    for selected_hobby in selected_hobbies:
-        hobby_info = hobby_info + ", " + selected_hobby
-    hobby_info = hobby_info.strip(" ,")
+    if not selected_hobbies:
+        hobby_info = "None"
+    else:
+        hobby_info = ""
+        for selected_hobby in selected_hobbies:
+            hobby_info = hobby_info + ", " + selected_hobby
+        hobby_info = hobby_info.strip(" ,")
 
     # Process inputted subjects
     selected_subjects = filter_subjects()
-    subject_info = ""
-    for subject in selected_subjects:
-        subject_info = subject_info + ", " + subject
-    subject_info = subject_info.strip(" ,")
+    if not selected_subjects:
+        subject_info = "None"
+    else:
+        subject_info = ""
+        for subject in selected_subjects:
+            subject_info = subject_info + ", " + subject
+        subject_info = subject_info.strip(" ,")
 
-    # Process inputted birth month to include zodiac sign
-    zodiac_info = month_to_zodiac(var_birthmonth.get())
+    # Converts string age to integer
+    age_info = int(ent_age.get())
 
-    # Checks if inputs are empty
+    # Displays user's personal profile
+    messagebox.showinfo(
+        title="My Personal Information",
+        message=f"Name: {ent_firstname.get()} {ent_lastname.get()}\
+                \nAge: {age_info}\
+                \nGender: {var_gender.get()}\
+                \nHobbies: {hobby_info}\
+                \nBirthmonth: {var_birthmonth.get()} - {months[var_birthmonth.get()]}\
+                \nCourse: {var_course.get()}\
+                \nSubject: {subject_info}"
+    )
+
+# Checks if inputs are empty
+def check_empty_inputs():
     if not ent_firstname.get():
         messagebox.showerror(title="Error", message="First name cannot be empty.")
-        return
-
+        return True
     if not ent_lastname.get():
         messagebox.showerror(title="Error", message="Last name cannot be empty.")
-        return
-
+        return True
     if not ent_age.get():
         messagebox.showerror(title="Error", message="Age cannot be empty.")
-        return
+        return True
+    
+    # Ensures age is an integer
+    try:
+        int(ent_age.get())
+    except ValueError:
+        messagebox.showerror(title="Error", message="Invalid value for Age, please try again.")
+        return True
 
     if not var_gender.get():
         messagebox.showerror(title="Error", message="Please choose your gender.")
-        return
-
+        return True
     if not var_birthmonth.get():
         messagebox.showerror(title="Error", message="Please choose your birth month.")
-        return
-    
+        return True
     if not var_course.get():
         messagebox.showerror(title="Error", message="Please choose your course.")
-        return
+        return True
+    return False
 
-    # Ensures age is an integer
-    try:
-        age_info = int(ent_age.get())
-        is_error = False
-    except ValueError:
-        messagebox.showerror(title="Error", message="Invalid value for Age, please try again.")
-        is_error = True
-        age_info = 0
-        
-    if not is_error:
-        messagebox.showinfo(
-            title="My Personal Information",
-            message=f"Name: {ent_firstname.get()} {ent_lastname.get()}\nAge: {age_info}\nGender: {var_gender.get()}\nHobbies: {hobby_info if hobby_info else "None"}\nBirthmonth: {var_birthmonth.get()} - {zodiac_info}\nCourse: {var_course.get()}\nSubject: {subject_info if subject_info else "None"}"
-        )
 
 # Disable subjects according to chosen course
 def disable_special_subjects():
@@ -155,37 +177,6 @@ def filter_subjects():
         if subject_variables[i].get():
             selected_subjects.append(subjects[i])
     return selected_subjects
-
-# Evaluate birth month and return respective zodiac sign
-def month_to_zodiac(month):
-    match month:
-        case "January":
-            zodiac = "Aquarius"
-        case "February":
-            zodiac = "Pisces"
-        case "March":
-            zodiac = "Aries"
-        case "April":
-            zodiac = "Taurus"
-        case "May":
-            zodiac = "Gemini"
-        case "June":
-            zodiac = "Cancer"
-        case "July":
-            zodiac = "Leo"
-        case "August":
-            zodiac = "Virgo"
-        case "September":
-            zodiac = "Libra"
-        case "October":
-            zodiac = "Scorpio"
-        case "November":
-            zodiac = "Sagittarius"
-        case "December":
-            zodiac = "Capricorn"
-        case _:
-            zodiac = "Invalid"
-    return zodiac
 
 # Declare variables for hobbies
 hobbies_variables = []
@@ -243,8 +234,8 @@ for hobby_num in range(len(hobbies)):
 
 # Create radiobutton widgets for birth month input
 birthmonth_radiobuttons = []
-for month_num in range(len(months)):
-    birthmonth_radiobuttons.append(tk.Radiobutton(frames[4], text=months[month_num], variable=var_birthmonth, value=months[month_num]))
+for month in months:
+    birthmonth_radiobuttons.append(tk.Radiobutton(frames[4], text=month, variable=var_birthmonth, value=month))
 
 # Create radiobutton widgets for course input
 course_radiobuttons = []

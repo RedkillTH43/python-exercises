@@ -12,15 +12,15 @@ root.title("Number Generator GUI")
 root.geometry("600x600")
 
 # Displays output in a Listbox widget
-def display_output(input_num):
+def display_output():
     # Checks if input is invalid
     try:
-        input_num = int(input_num)
+        input_num = int(ent_number.get())
     except ValueError:
         messagebox.showerror("Error", "Invalid input, please try again.")
         return
 
-    # Checks if Listboxes are empty, if not then empty it
+    # Checks if Listbox widgets has contents, if it does then empty it
     if lst_numbers.size():
         lst_numbers.delete(0, lst_numbers.size())
     if lst_even_numbers.size():
@@ -47,7 +47,7 @@ def display_output(input_num):
     # Inserts sum to list
     lst_sum_numbers.insert(1, str(sum_numbers))
 
-    # Updates sizes of Listbox according to contents
+    # Updates sizes of Listbox widgets according to contents
     lst_numbers.config(height=lst_numbers.size(), yscrollcommand=scrl_numbers.set)
     if lst_numbers.size() >= 10:
         lst_numbers.config(height=10)
@@ -80,7 +80,7 @@ frm_sum_numbers = tk.Frame(root)
 # Create initial widgets for input
 lbl_heading = tk.Label(root, text="Number Generator GUI", font=("Arial", 25))
 ent_number = tk.Entry(root)
-btn_generate = tk.Button(root, text="Generate Numbers", command=lambda: display_output(ent_number.get()))
+btn_generate = tk.Button(root, text="Generate Numbers", command=display_output)
 
 # Create Scrollbar widgets for each Listbox widget
 scrl_numbers = tk.Scrollbar(frm_numbers, orient="vertical")

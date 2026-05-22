@@ -48,39 +48,65 @@ def display_output(input_num):
     lst_sum_numbers.insert(1, str(sum_numbers))
 
     # Updates sizes of Listbox according to contents
-    lst_numbers.config(height=lst_numbers.size())
-    lst_even_numbers.config(height=lst_even_numbers.size())
+    lst_numbers.config(height=lst_numbers.size(), yscrollcommand=scrl_numbers.set)
+    if lst_numbers.size() >= 10:
+        lst_numbers.config(height=10)
+
+    lst_even_numbers.config(height=lst_even_numbers.size(), yscrollcommand=scrl_even_numbers.set)
+    if lst_even_numbers.size() >= 10:
+        lst_even_numbers.config(height=10)
+
     lst_sum_numbers.config(height=lst_sum_numbers.size())
 
-    # Displays Listbox widgets
-    lbl_numbers.grid(row=0, column=0, pady=5)
-    lst_numbers.grid(row=1, column=0, pady=5, sticky=tk.N)
-    lbl_even_numbers.grid(row=0, column=1, pady=5)
-    lst_even_numbers.grid(row=1, column=1, pady=5, sticky=tk.N)
-    lbl_sum_numbers.grid(row=0, column=2, pady=5)
-    lst_sum_numbers.grid(row=1, column=2, pady=5, sticky=tk.N)
+    # Display widgets inside numbers frame
+    lbl_numbers.pack()
+    lst_numbers.pack(side="left", fill="both", expand=1)
+    scrl_numbers.pack(side="right", fill="y")
+
+    # Display widgets inside even numbers frame
+    lbl_even_numbers.pack()
+    lst_even_numbers.pack(side="left", fill="both", expand=1)
+    scrl_even_numbers.pack(side="right", fill="y")
+
+    # Display widgets inside sum frame
+    lbl_sum_numbers.pack()
+    lst_sum_numbers.pack()
+
+# Create frame widgets for organization
+frm_numbers = tk.Frame(root)
+frm_even_numbers = tk.Frame(root)
+frm_sum_numbers = tk.Frame(root)
 
 # Create initial widgets for input
-frm_output = tk.Frame(root)
 lbl_heading = tk.Label(root, text="Number Generator GUI", font=("Arial", 25))
 ent_number = tk.Entry(root)
 btn_generate = tk.Button(root, text="Generate Numbers", command=lambda: display_output(ent_number.get()))
 
+# Create Scrollbar widgets for each Listbox widget
+scrl_numbers = tk.Scrollbar(frm_numbers, orient="vertical")
+scrl_even_numbers = tk.Scrollbar(frm_even_numbers, orient="vertical")
+
 # Create Label widgets for titles
-lbl_numbers = tk.Label(frm_output, text="All Numbers:")
-lbl_even_numbers = tk.Label(frm_output, text="All Even Numbers:")
-lbl_sum_numbers = tk.Label(frm_output, text="Sum of All Numbers:")
+lbl_numbers = tk.Label(frm_numbers, text="All Numbers:")
+lbl_even_numbers = tk.Label(frm_even_numbers, text="All Even Numbers:")
+lbl_sum_numbers = tk.Label(frm_sum_numbers, text="Sum of All Numbers:")
 
 # Create Listbox widgets for outputs
-lst_numbers = tk.Listbox(frm_output)
-lst_even_numbers = tk.Listbox(frm_output)
-lst_sum_numbers = tk.Listbox(frm_output)
+lst_numbers = tk.Listbox(frm_numbers, yscrollcommand=scrl_numbers.set)
+lst_even_numbers = tk.Listbox(frm_even_numbers, yscrollcommand=scrl_even_numbers.set)
+lst_sum_numbers = tk.Listbox(frm_sum_numbers)
+
+# Updates scrollbars
+scrl_numbers.config(command=lst_numbers.yview)
+scrl_even_numbers.config(command=lst_even_numbers.yview)
 
 # Display widgets
 lbl_heading.pack(pady=5)
 ent_number.pack(pady=5)
 btn_generate.pack(pady=5)
-frm_output.pack(pady=5)
+frm_numbers.pack(side="left", padx=15, pady=5, anchor="n")
+frm_even_numbers.pack(side="left", padx=15, pady=5, anchor="n")
+frm_sum_numbers.pack(side="left", padx=15, pady=5, anchor="n")
 
 # Ensure screen is running
 root.mainloop()

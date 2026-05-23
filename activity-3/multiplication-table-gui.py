@@ -1,6 +1,7 @@
 # Title: Multiplication Table GUI
 # Description: Create a GUI multiplication table generator with an Entry widget for a number, Button "Generate Table", Text widget for output.
 # Using a for loop, display the multiplication table from 1 to 10
+# Author: John Lawrence Tamio
 
 import tkinter as tk
 from tkinter import messagebox
